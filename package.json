@@ -2,7 +2,6 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "mysql": "^2.18.1",
-    "upper-case": "^2.0.2"
+    "mysql2": "^3.27.0"
   }
 }
