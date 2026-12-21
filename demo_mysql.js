@@ -1,7 +1,7 @@
 const express = require("express");
 const app = express();
 const mysql = require('mysql');
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 const pool = mysql.createPool({
     connectionLimit: 100,
