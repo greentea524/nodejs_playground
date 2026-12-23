@@ -1,5 +1,3 @@
-const express = require("express");
-const app = express();
 const mysql = require('mysql2');
 require('dotenv').config({ quiet: true });
 
@@ -10,22 +8,6 @@ const pool = mysql.createPool({
     password: process.env.password,
     database: process.env.database
   });
-
-// app.get("/",(req,res) => {
-//     pool.getConnection((err, connection) => {
-//         if(err) throw err;
-//         console.log('connected as id ' + connection.threadId);
-//         connection.query('SELECT * from users LIMIT 1', (err, rows) => {
-//             connection.release(); // return the connection to pool
-//             if(err) throw err;
-//             console.log('The data from users table are: \n', rows);
-//         });
-//     });
-// });
-
-// app.listen(3000, () => {
-//     console.log('Server is running at port 3000');
-// });
 
 // query rows in the table
 
@@ -101,9 +83,7 @@ function deleteRow(userId) {
     });
 }
 
-// timeout just to avoid firing query before connection happens
-
-setTimeout(async () => {
+async function main() {
     console.log(process.env.database);
     try {
         // call the function
@@ -129,4 +109,6 @@ setTimeout(async () => {
             }
         });
     }
-},2000);
+}
+
+main();
