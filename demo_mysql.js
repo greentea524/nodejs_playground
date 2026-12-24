@@ -29,24 +29,6 @@ function queryRow(userName) {
     
 }
 
-// add rows in the table
-
-function addRow(data) {
-    let insertQuery = 'INSERT INTO ?? (??,??) VALUES (?,?)';
-    let query = mysql.format(insertQuery,["users","username","notes",data.user,data.value]);
-    return new Promise((resolve) => {
-        pool.query(query,(err, response) => {
-            if(err) {
-                console.error(err);
-                return resolve();
-            }
-            // rows added
-            console.log("id " + response.insertId + " has been added.");
-            resolve();
-        });
-    });
-}
-
 // update rows
 
 function updateRow(data) {
@@ -66,40 +48,17 @@ function updateRow(data) {
     });
 }
 
-function deleteRow(userId) {
-    let deleteQuery = "DELETE from ?? where ?? = ?";
-    let query = mysql.format(deleteQuery, ["users", "id", userId]);
-    // query = DELETE from `todo` where `id`='2';
-    return new Promise((resolve) => {
-        pool.query(query,(err, response) => {
-            if(err) {
-                console.error(err);
-                return resolve();
-            }
-            // rows deleted
-            console.log(response.affectedRows + " row has been deleted");
-            resolve();
-        });
-    });
-}
-
 async function main() {
     console.log(process.env.database);
     try {
-        // call the function
         // select rows
         await Promise.all([
             queryRow('dphong'),
-            // addRow({
-            //     "user": "Shahid",
-            //     "value": "Just adding a note"
-            // }),
             // update row
             updateRow({
                 "user": "dphong",
                 "value": "Just updating a note"
             }),
-            // deleteRow(2),
         ]);
     } finally {
         // close the pool so the script can exit
