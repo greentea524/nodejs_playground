@@ -50,16 +50,19 @@ function updateRow(data) {
 
 async function main() {
     console.log(process.env.database);
+    // only update when run with: node demo_mysql.js --update
+    const doUpdate = process.argv.includes('--update');
     try {
-        // select rows
-        await Promise.all([
+        const tasks = [
             queryRow('dphong'),
-            // update row
-            updateRow({
+        ];
+        if (doUpdate) {
+            tasks.push(updateRow({
                 "user": "dphong",
                 "value": "Just updating a note"
-            }),
-        ]);
+            }));
+        }
+        await Promise.all(tasks);
     } finally {
         // close the pool so the script can exit
         pool.end((err) => {
