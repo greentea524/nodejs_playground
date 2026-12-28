@@ -2,4 +2,3 @@ node_modules
 .DS_Store
 .gitattributes
 .env
-package-lock.json
