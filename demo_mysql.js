@@ -15,11 +15,11 @@ function queryRow(userName) {
     let selectQuery = 'SELECT * FROM ?? WHERE ?? = ?';    
     let query = mysql.format(selectQuery,["users","username", userName]);
     // query = SELECT * FROM `users` where `username` = 'dphong'
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
         pool.query(query,(err, data) => {
             if(err) {
                 console.error(err);
-                return resolve();
+                return reject(err);
             }
             // rows fetch
             console.log(data);
@@ -35,11 +35,11 @@ function updateRow(data) {
     let updateQuery = "UPDATE ?? SET ?? = ? WHERE ?? = ?";
     let query = mysql.format(updateQuery,["users","notes",data.value,"username",data.user]);
     // query = UPDATE `todo` SET `notes`='Hello' WHERE `name`='shahid'
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
         pool.query(query,(err, response) => {
             if(err) {
                 console.error(err);
-                return resolve();
+                return reject(err);
             }
             // rows updated
             console.log(response.affectedRows + " row has been updated.");
@@ -62,7 +62,11 @@ async function main() {
                 "value": "Just updating a note"
             }));
         }
-        await Promise.all(tasks);
+        const results = await Promise.allSettled(tasks);
+        if (results.some((result) => result.status === 'rejected')) {
+            // a query failed; make the script exit with a nonzero code
+            process.exitCode = 1;
+        }
     } finally {
         // close the pool so the script can exit
         pool.end((err) => {
